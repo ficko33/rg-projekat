@@ -1,0 +1,20 @@
+//
+// Created by ficko on 19. 8. 2026..
+//
+
+#ifndef MATF_RG_PROJECT_MAINCONTROLLER_HPP
+#define MATF_RG_PROJECT_MAINCONTROLLER_HPP
+#include <engine/core/Controller.hpp>
+
+namespace app {
+    class MainController : public engine::core::Controller {
+        void initialize() override;
+
+    public:
+        std::string_view name() const override {
+            return "app::MainController";
+        }
+    };
+}
+
+#endif //MATF_RG_PROJECT_MAINCONTROLLER_HPP
