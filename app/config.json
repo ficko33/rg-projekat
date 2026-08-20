@@ -1,6 +1,10 @@
 {
   "resources": {
     "models": {
+      "samurai": {
+        "path": "samurai/samurai.obj",
+        "flip_uvs": true
+      }
     }
   },
   "window": {
