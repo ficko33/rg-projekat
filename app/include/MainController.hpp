@@ -12,6 +12,8 @@ namespace app {
 
         bool loop() override;
 
+        void lighting_init();
+
         void draw_samurai();
 
         void update_camera();

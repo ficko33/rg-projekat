@@ -39,18 +39,37 @@ namespace app {
         return true;
     }
 
+    void MainController::lighting_init() {
+        auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
+        auto graphics  = engine::core::Controller::get<engine::graphics::GraphicsController>();
+
+        engine::resources::Shader *shader = resources->shader("lighting");
+
+        shader->use();
+
+        auto direction = glm::vec3(-0.5f, -1.0f, -0.3f);
+        auto ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
+        auto diffuse   = glm::vec3(0.8f, 0.8f, 0.8f);
+        auto specular  = glm::vec3(0.5f, 0.5f, 0.5f);
+
+        shader->set_vec3("dirLight.direction", direction);
+        shader->set_vec3("dirLight.ambient", ambient);
+        shader->set_vec3("dirLight.diffuse", diffuse);
+        shader->set_vec3("dirLight.specular", specular);
+    }
+
     void MainController::draw_samurai() {
         auto resources                    = engine::core::Controller::get<engine::resources::ResourcesController>();
         auto graphics                     = engine::core::Controller::get<engine::graphics::GraphicsController>();
         engine::resources::Model *samurai = resources->model("samurai");
 
-        engine::resources::Shader *shader = resources->shader("samurai");
+        engine::resources::Shader *shader = resources->shader("lighting");
 
         shader->use();
         shader->set_mat4("projection", graphics->projection_matrix());
         shader->set_mat4("view", graphics->camera()->view_matrix());
         glm::mat4 model = glm::mat4(1.0f);
-        model           = glm::translate(model, glm::vec3(0.0f, -0.2f, -0.3f));
+        model           = glm::translate(model, glm::vec3(0.0f, -0.1f, -0.5f));
         model           = glm::scale(model, glm::vec3(0.2f));
         shader->set_mat4("model", model);
         samurai->draw(shader);
@@ -97,6 +116,7 @@ namespace app {
     }
 
     void MainController::draw() {
+        lighting_init();
         draw_samurai();
         draw_skybox();
     }
