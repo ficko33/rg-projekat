@@ -9,6 +9,8 @@
 namespace app {
     class GUIController : public engine::core::Controller {
     public:
+        bool lantern_turned_on = false;
+
         std::string_view name() const override {
             return "app::GUIController";
         }

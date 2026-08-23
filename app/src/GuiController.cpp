@@ -27,6 +27,20 @@ namespace app {
 
         ImGui::Begin("Camera info:");
         ImGui::Text("Camera position: (%f, %f, %f)", camera->Position.x, camera->Position.y, camera->Position.z);
+
+        ImGui::SeparatorText("Lantern On/Off");
+        if (ImGui::Button("On")) {
+            lantern_turned_on = true;
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Off")) {
+            lantern_turned_on = false;
+        }
+        if (lantern_turned_on) {
+            ImGui::Text("The lantern is turned on!");
+        } else {
+            ImGui::Text("The lantern is turned off!");
+        }
         ImGui::End();
 
         graphics->end_gui();

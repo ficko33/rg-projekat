@@ -41,18 +41,11 @@ namespace app {
 
     void MainController::lighting_init() {
         auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
+        auto gui       = engine::core::Controller::get<GUIController>();
 
         engine::resources::Shader *shader = resources->shader("lighting");
 
         shader->use();
-
-        // auto texture_diffuse1  = 0;
-        // auto texture_specular1 = 1;
-        // auto shininess         = 32.0f;
-        //
-        // shader->set_int("material.diffuse", texture_diffuse1);
-        // shader->set_int("material.specular", texture_specular1);
-        // shader->set_float("material.shininess", shininess);
 
         auto dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
         auto dir_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
@@ -72,9 +65,18 @@ namespace app {
         auto point_light_constant  = 1.0f;
         auto point_light_linear    = 0.09f;
         auto point_light_quadratic = 0.032f;
-        auto point_light_diffuse   = glm::vec3(1.0f, 0.25f, 0.02f);
-        auto point_light_ambient   = glm::vec3(0.12f, 0.035f, 0.005f);
-        auto point_light_specular  = glm::vec3(1.0f, 0.5f, 0.15f);
+        glm::vec3 point_light_diffuse;
+        glm::vec3 point_light_ambient;
+        glm::vec3 point_light_specular;
+        if (gui->lantern_turned_on) {
+            point_light_diffuse  = glm::vec3(1.0f, 0.25f, 0.02f);
+            point_light_ambient  = glm::vec3(0.12f, 0.035f, 0.005f);
+            point_light_specular = glm::vec3(1.0f, 0.5f, 0.15f);
+        } else {
+            point_light_diffuse  = glm::vec3(0.0f);
+            point_light_ambient  = glm::vec3(0.0f);
+            point_light_specular = glm::vec3(0.0f);
+        }
 
         shader->set_vec3("pointLights[0].position", point_light_position);
         shader->set_float("pointLights[0].constant", point_light_constant);
