@@ -46,13 +46,13 @@ namespace app {
 
         shader->use();
 
-        auto texture_diffuse1  = 0;
-        auto texture_specular1 = 1;
-        auto shininess         = 32.0f;
-
-        shader->set_int("material.texture_diffuse1", texture_diffuse1);
-        shader->set_int("material.texture_diffuse1", texture_specular1);
-        shader->set_float("material.texture_diffuse1", shininess);
+        // auto texture_diffuse1  = 0;
+        // auto texture_specular1 = 1;
+        // auto shininess         = 32.0f;
+        //
+        // shader->set_int("material.diffuse", texture_diffuse1);
+        // shader->set_int("material.specular", texture_specular1);
+        // shader->set_float("material.shininess", shininess);
 
         auto dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
         auto dir_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
@@ -65,16 +65,16 @@ namespace app {
         shader->set_vec3("dirLight.specular", dir_light_specular);
 
         glm::vec3 point_light_positions[] = {
-            glm::vec3(0.5f, 0.0f, 1.0f)
+            glm::vec3(1.0f, 0.0f, 1.0f)
         };
 
         auto point_light_position  = point_light_positions[0];
         auto point_light_constant  = 1.0f;
         auto point_light_linear    = 0.09f;
         auto point_light_quadratic = 0.032f;
-        auto point_light_diffuse   = glm::vec3(0.8f, 0.8f, 0.8f);
-        auto point_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
-        auto point_light_specular  = glm::vec3(1.0f, 1.0f, 1.0f);
+        auto point_light_diffuse   = glm::vec3(1.0f, 0.25f, 0.02f);
+        auto point_light_ambient   = glm::vec3(0.12f, 0.035f, 0.005f);
+        auto point_light_specular  = glm::vec3(1.0f, 0.5f, 0.15f);
 
         shader->set_vec3("pointLights[0].position", point_light_position);
         shader->set_float("pointLights[0].constant", point_light_constant);
@@ -130,7 +130,7 @@ namespace app {
         shader->set_mat4("projection", graphics->projection_matrix());
         shader->set_mat4("view", graphics->camera()->view_matrix());
         glm::mat4 model = glm::mat4(1.0f);
-        model           = glm::translate(model, glm::vec3(0.5f, 0.0f, 1.0f));
+        model           = glm::translate(model, glm::vec3(1.0f, 0.0f, 1.0f));
         model           = glm::scale(model, glm::vec3(0.2f));
         shader->set_mat4("model", model);
         lantern->draw(shader);
