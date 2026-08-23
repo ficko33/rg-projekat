@@ -14,6 +14,8 @@ namespace app {
 
         void lighting_init();
 
+        void draw_temple();
+
         void draw_samurai();
 
         void update_camera();

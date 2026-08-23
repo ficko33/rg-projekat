@@ -4,6 +4,10 @@
       "samurai": {
         "path": "samurai/samurai.obj",
         "flip_uvs": true
+      },
+      "temple": {
+        "path": "temple/temple.obj",
+        "flip_uvs": true
       }
     }
   },
