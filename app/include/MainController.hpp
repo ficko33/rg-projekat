@@ -20,6 +20,8 @@ namespace app {
 
         void draw_lantern();
 
+        void draw_torii();
+
         void update_camera();
 
         void update() override;

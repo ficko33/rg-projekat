@@ -12,6 +12,10 @@
       "lantern": {
         "path": "lantern/lantern.obj",
         "flip_uvs": true
+      },
+      "torii": {
+        "path": "torii/torii.obj",
+        "flip_uvs": true
       }
     }
   },
