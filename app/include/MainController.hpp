@@ -18,6 +18,8 @@ namespace app {
 
         void draw_samurai();
 
+        void draw_lantern();
+
         void update_camera();
 
         void update() override;

@@ -8,6 +8,10 @@
       "temple": {
         "path": "temple/temple.obj",
         "flip_uvs": true
+      },
+      "lantern": {
+        "path": "lantern/lantern.obj",
+        "flip_uvs": true
       }
     }
   },
