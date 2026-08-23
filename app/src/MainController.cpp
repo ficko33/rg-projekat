@@ -46,15 +46,43 @@ namespace app {
 
         shader->use();
 
-        auto direction = glm::vec3(-50.5f, -100.0f, -30.0f);
-        auto ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
-        auto diffuse   = glm::vec3(1.0f, 0.9f, 0.8f);
-        auto specular  = glm::vec3(0.5f, 0.5f, 0.5f);
+        auto texture_diffuse1  = 0;
+        auto texture_specular1 = 1;
+        auto shininess         = 32.0f;
 
-        shader->set_vec3("dirLight.direction", direction);
-        shader->set_vec3("dirLight.ambient", ambient);
-        shader->set_vec3("dirLight.diffuse", diffuse);
-        shader->set_vec3("dirLight.specular", specular);
+        shader->set_int("material.texture_diffuse1", texture_diffuse1);
+        shader->set_int("material.texture_diffuse1", texture_specular1);
+        shader->set_float("material.texture_diffuse1", shininess);
+
+        auto dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
+        auto dir_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
+        auto dir_light_diffuse   = glm::vec3(1.0f, 0.9f, 0.8f);
+        auto dir_light_specular  = glm::vec3(0.5f, 0.5f, 0.5f);
+
+        shader->set_vec3("dirLight.direction", dir_light_direction);
+        shader->set_vec3("dirLight.ambient", dir_light_ambient);
+        shader->set_vec3("dirLight.diffuse", dir_light_diffuse);
+        shader->set_vec3("dirLight.specular", dir_light_specular);
+
+        glm::vec3 point_light_positions[] = {
+            glm::vec3(0.5f, 0.0f, 1.0f)
+        };
+
+        auto point_light_position  = point_light_positions[0];
+        auto point_light_constant  = 1.0f;
+        auto point_light_linear    = 0.09f;
+        auto point_light_quadratic = 0.032f;
+        auto point_light_diffuse   = glm::vec3(0.8f, 0.8f, 0.8f);
+        auto point_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
+        auto point_light_specular  = glm::vec3(1.0f, 1.0f, 1.0f);
+
+        shader->set_vec3("pointLights[0].position", point_light_position);
+        shader->set_float("pointLights[0].constant", point_light_constant);
+        shader->set_float("pointLights[0].linear", point_light_linear);
+        shader->set_float("pointLights[0].quadratic", point_light_quadratic);
+        shader->set_vec3("pointLights[0].diffuse", point_light_diffuse);
+        shader->set_vec3("pointLights[0].ambient", point_light_ambient);
+        shader->set_vec3("pointLights[0].specular", point_light_specular);
     }
 
     void MainController::draw_temple() {
