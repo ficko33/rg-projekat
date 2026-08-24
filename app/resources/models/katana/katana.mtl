@@ -1,0 +1,86 @@
+# Blender 3.6.5 MTL File: 'katana.blend'
+# www.blender.org
+
+newmtl blade
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd blade_BaseColor.png
+map_Ns blade_Roughness.png
+map_refl blade_Metallic.png
+map_Bump -bm 1.000000 blade_Normal.png
+
+newmtl blade_guard
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd blade_guard_BaseColor.png
+map_Ns blade_guard_Roughness.png
+map_refl blade_guard_Metallic.png
+map_Bump -bm 1.000000 blade_guard_Normal.png
+
+newmtl gold01
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd gold01_BaseColor.png
+map_Ns gold01_Roughness.png
+map_refl gold01_Metallic.png
+map_Bump -bm 1.000000 gold01_Normal.png
+
+newmtl gold02
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd gold02_BaseColor.png
+map_Ns gold02_Roughness.png
+map_refl gold02_Metallic.png
+map_Bump -bm 1.000000 gold02_Normal.png
+
+newmtl handle
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd handle_BaseColor.png
+map_Ns handle_Roughness.png
+map_refl handle_Metallic.png
+map_Bump -bm 1.000000 handle_Normal.png
+
+newmtl plastic
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd plastic_BaseColor.png
+map_Ns plastic_Roughness.png
+map_refl plastic_Metallic.png
+map_Bump -bm 1.000000 plastic_Normal.png
+
+newmtl stripe
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd stripe_BaseColor.png
+map_Ns stripe_Roughness.png
+map_refl stripe_Metallic.png
+map_Bump -bm 1.000000 stripe_Normal.png

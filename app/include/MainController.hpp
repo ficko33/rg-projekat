@@ -8,6 +8,13 @@
 
 namespace app {
     class MainController : public engine::core::Controller {
+        bool event_is_on     = false;
+        float event_timer    = 0.0f;
+        bool red_moon_is_on  = false;
+        float red_moon_timer = 5.0f;
+        bool summon_sword    = false;
+        float sword_timer    = 10.0f;
+
         void initialize() override;
 
         bool loop() override;
@@ -21,6 +28,8 @@ namespace app {
         void draw_lantern();
 
         void draw_torii();
+
+        void draw_katana();
 
         void update_camera();
 
@@ -38,6 +47,8 @@ namespace app {
         std::string_view name() const override {
             return "app::MainController";
         }
+
+        void initiate_event();
     };
 }
 

@@ -5,8 +5,11 @@
 #include "../include/GuiController.hpp"
 
 #include <imgui.h>
+#include <MainController.hpp>
 #include <engine/graphics/GraphicsController.hpp>
 #include <engine/platform/PlatformController.hpp>
+
+#include "../../engine/test/app/include/app/MainController.hpp"
 
 namespace app {
     void GUIController::initialize() {
@@ -41,6 +44,14 @@ namespace app {
         } else {
             ImGui::Text("The lantern is turned off!");
         }
+
+        ImGui::SeparatorText("Summon the sword");
+        if (ImGui::Button("Initiate")) {
+            auto main_controller = engine::core::Controller::get<MainController>();
+
+            main_controller->initiate_event();
+        }
+
         ImGui::End();
 
         graphics->end_gui();

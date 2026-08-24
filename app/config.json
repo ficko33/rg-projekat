@@ -16,6 +16,10 @@
       "torii": {
         "path": "torii/torii.obj",
         "flip_uvs": true
+      },
+      "katana": {
+        "path": "katana/katana.obj",
+        "flip_uvs": true
       }
     }
   },

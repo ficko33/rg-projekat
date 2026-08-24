@@ -39,6 +39,13 @@ namespace app {
         return true;
     }
 
+    void MainController::initiate_event() {
+        event_is_on    = true;
+        event_timer    = 0.0f;
+        red_moon_is_on = false;
+        summon_sword   = false;
+    }
+
     void MainController::lighting_init() {
         auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
         auto gui       = engine::core::Controller::get<GUIController>();
@@ -48,9 +55,23 @@ namespace app {
         shader->use();
 
         auto dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
-        auto dir_light_ambient   = glm::vec3(0.05f, 0.05f, 0.05f);
-        auto dir_light_diffuse   = glm::vec3(1.0f, 0.9f, 0.8f);
-        auto dir_light_specular  = glm::vec3(0.5f, 0.5f, 0.5f);
+        glm::vec3 dir_light_ambient;
+        glm::vec3 dir_light_diffuse;
+        glm::vec3 dir_light_specular;
+
+        if (red_moon_is_on) {
+            float transition        = glm::clamp((event_timer - red_moon_timer) / 2.0f, 0.0f, 1.0f);
+            glm::vec3 begin_diffuse = glm::vec3(0.25f, 0.35f, 0.6f);
+            glm::vec3 end_diffuse   = glm::vec3(0.35f, 0.06f, 0.025f);
+
+            dir_light_diffuse  = glm::mix(begin_diffuse, end_diffuse, transition);
+            dir_light_ambient  = glm::vec3(0.025f, 0.035f, 0.07f);
+            dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
+        } else {
+            dir_light_ambient  = glm::vec3(0.025f, 0.035f, 0.07f);
+            dir_light_diffuse  = glm::vec3(0.25f, 0.35f, 0.6f);
+            dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
+        }
 
         shader->set_vec3("dirLight.direction", dir_light_direction);
         shader->set_vec3("dirLight.ambient", dir_light_ambient);
@@ -60,7 +81,6 @@ namespace app {
         glm::vec3 point_light_positions[] = {
             glm::vec3(1.0f, 0.0f, 1.0f)
         };
-
         auto point_light_position  = point_light_positions[0];
         auto point_light_constant  = 1.0f;
         auto point_light_linear    = 0.09f;
@@ -68,6 +88,7 @@ namespace app {
         glm::vec3 point_light_diffuse;
         glm::vec3 point_light_ambient;
         glm::vec3 point_light_specular;
+
         if (gui->lantern_turned_on) {
             point_light_diffuse  = glm::vec3(1.0f, 0.25f, 0.02f);
             point_light_ambient  = glm::vec3(0.12f, 0.035f, 0.005f);
@@ -155,6 +176,24 @@ namespace app {
         torii->draw(shader);
     }
 
+    void MainController::draw_katana() {
+        auto resources                   = engine::core::Controller::get<engine::resources::ResourcesController>();
+        auto graphics                    = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        engine::resources::Model *katana = resources->model("katana");
+
+        engine::resources::Shader *shader = resources->shader("lighting");
+
+        shader->use();
+        shader->set_mat4("projection", graphics->projection_matrix());
+        shader->set_mat4("view", graphics->camera()->view_matrix());
+        glm::mat4 model = glm::mat4(1.0f);
+        model           = glm::translate(model, glm::vec3(0.15f, 0.15f, 1.2f));
+        model           = glm::scale(model, glm::vec3(0.02f));
+        model           = glm::rotate(model, glm::radians(90.0f), glm::vec3(0.0f, 0.0f, 1.0f));
+        shader->set_mat4("model", model);
+        katana->draw(shader);
+    }
+
     void MainController::update_camera() {
         auto gui_controller = engine::core::Controller::get<GUIController>();
         if (gui_controller->is_enabled()) {
@@ -180,6 +219,18 @@ namespace app {
     }
 
     void MainController::update() {
+        auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
+
+        if (event_is_on) {
+            event_timer += platform->dt();
+            if (event_timer >= red_moon_timer) {
+                red_moon_is_on = true;
+            }
+            if (event_timer >= sword_timer + red_moon_timer) {
+                summon_sword = true;
+            }
+        }
+
         update_camera();
     }
 
@@ -201,6 +252,9 @@ namespace app {
         draw_samurai();
         draw_lantern();
         draw_torii();
+        if (summon_sword) {
+            draw_katana();
+        }
         //draw_skybox();
     }
 
