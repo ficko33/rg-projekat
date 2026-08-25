@@ -20,6 +20,10 @@
       "katana": {
         "path": "katana/katana.obj",
         "flip_uvs": true
+      },
+      "ground": {
+        "path": "ground/ground.obj",
+        "flip_uvs": true
       }
     }
   },

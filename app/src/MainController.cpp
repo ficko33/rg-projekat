@@ -194,6 +194,23 @@ namespace app {
         katana->draw(shader);
     }
 
+    void MainController::draw_ground() {
+        auto resources                   = engine::core::Controller::get<engine::resources::ResourcesController>();
+        auto graphics                    = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        engine::resources::Model *ground = resources->model("ground");
+
+        engine::resources::Shader *shader = resources->shader("lighting");
+
+        shader->use();
+        shader->set_mat4("projection", graphics->projection_matrix());
+        shader->set_mat4("view", graphics->camera()->view_matrix());
+        glm::mat4 model = glm::mat4(1.0f);
+        model           = glm::translate(model, glm::vec3(0.0f, 0.0f, 1.0f));
+        model           = glm::scale(model, glm::vec3(0.1f));
+        shader->set_mat4("model", model);
+        ground->draw(shader);
+    }
+
     void MainController::update_camera() {
         auto gui_controller = engine::core::Controller::get<GUIController>();
         if (gui_controller->is_enabled()) {
@@ -255,7 +272,8 @@ namespace app {
         if (summon_sword) {
             draw_katana();
         }
-        //draw_skybox();
+        draw_ground();
+        draw_skybox();
     }
 
     void MainController::end_draw() {
