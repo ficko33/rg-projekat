@@ -36,6 +36,14 @@ namespace app {
         if (platform->key(engine::platform::KeyId::KEY_ESCAPE).is_down()) {
             return false;
         }
+        if (platform->key(engine::platform::KeyId::KEY_F3).is_down()) {
+            summon_sword = true;
+        }
+        if (platform->key(engine::platform::KeyId::KEY_F4).is_down()) {
+            summon_sword   = false;
+            red_moon_is_on = false;
+            event_is_on    = false;
+        }
         return true;
     }
 
@@ -54,23 +62,23 @@ namespace app {
 
         shader->use();
 
-        auto dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
-        glm::vec3 dir_light_ambient;
-        glm::vec3 dir_light_diffuse;
-        glm::vec3 dir_light_specular;
+        auto dir_light_direction     = gui->dir_light_direction;
+        glm::vec3 dir_light_ambient  = gui->dir_light_ambient;
+        glm::vec3 dir_light_diffuse  = gui->dir_light_diffuse;
+        glm::vec3 dir_light_specular = gui->dir_light_specular;
 
         if (red_moon_is_on) {
             float transition        = glm::clamp((event_timer - red_moon_timer) / 2.0f, 0.0f, 1.0f);
-            glm::vec3 begin_diffuse = glm::vec3(0.25f, 0.35f, 0.6f);
+            glm::vec3 begin_diffuse = gui->dir_light_diffuse;
             glm::vec3 end_diffuse   = glm::vec3(0.35f, 0.06f, 0.025f);
 
             dir_light_diffuse  = glm::mix(begin_diffuse, end_diffuse, transition);
             dir_light_ambient  = glm::vec3(0.025f, 0.035f, 0.07f);
             dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
         } else {
-            dir_light_ambient  = glm::vec3(0.025f, 0.035f, 0.07f);
-            dir_light_diffuse  = glm::vec3(0.25f, 0.35f, 0.6f);
-            dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
+            dir_light_ambient  = gui->dir_light_ambient;
+            dir_light_diffuse  = gui->dir_light_diffuse;
+            dir_light_specular = gui->dir_light_specular;
         }
 
         shader->set_vec3("dirLight.direction", dir_light_direction);

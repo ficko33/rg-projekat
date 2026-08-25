@@ -13,7 +13,7 @@ namespace app {
         bool red_moon_is_on  = false;
         float red_moon_timer = 5.0f;
         bool summon_sword    = false;
-        float sword_timer    = 10.0f;
+        float sword_timer    = 5.0f;
 
         void initialize() override;
 
