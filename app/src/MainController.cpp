@@ -10,6 +10,7 @@
 #include <engine/platform/PlatformController.hpp>
 #include <engine/resources/ResourcesController.hpp>
 #include <spdlog/spdlog.h>
+#include <engine/resources/Bloom.hpp>
 
 namespace app {
     class MainPlatformEventObserver : public engine::platform::PlatformEventObserver {
@@ -29,6 +30,7 @@ namespace app {
         auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
         platform->register_platform_event_observer(std::make_unique<MainPlatformEventObserver>());
         engine::graphics::OpenGL::enable_depth_testing();
+        m_bloom.init();
     }
 
     bool MainController::loop() {
@@ -44,6 +46,9 @@ namespace app {
             red_moon_is_on = false;
             event_is_on    = false;
         }
+        if (platform->key(engine::platform::KeyId::KEY_F5).state() == engine::platform::Key::State::JustPressed) {
+            bloom_is_on = bloom_is_on ^ true;
+        }
         return true;
     }
 
@@ -57,10 +62,12 @@ namespace app {
     void MainController::lighting_init() {
         auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
         auto gui       = engine::core::Controller::get<GUIController>();
+        auto graphics  = engine::core::Controller::get<engine::graphics::GraphicsController>();
 
         engine::resources::Shader *shader = resources->shader("lighting");
 
         shader->use();
+        shader->set_vec3("viewPosition", graphics->camera()->Position);
 
         auto dir_light_direction     = gui->dir_light_direction;
         glm::vec3 dir_light_ambient  = gui->dir_light_ambient;
@@ -87,20 +94,20 @@ namespace app {
         shader->set_vec3("dirLight.specular", dir_light_specular);
 
         glm::vec3 point_light_positions[] = {
-            glm::vec3(1.0f, 0.0f, 1.0f)
+            glm::vec3(1.0f, 0.5f, 1.0f)
         };
         auto point_light_position  = point_light_positions[0];
         auto point_light_constant  = 1.0f;
-        auto point_light_linear    = 0.09f;
-        auto point_light_quadratic = 0.032f;
+        auto point_light_linear    = 0.18f;
+        auto point_light_quadratic = 0.256f;
         glm::vec3 point_light_diffuse;
         glm::vec3 point_light_ambient;
         glm::vec3 point_light_specular;
 
         if (gui->lantern_turned_on) {
-            point_light_diffuse  = glm::vec3(1.0f, 0.25f, 0.02f);
+            point_light_diffuse  = glm::vec3(5.0f, 1.25f, 0.1f);
             point_light_ambient  = glm::vec3(0.12f, 0.035f, 0.005f);
-            point_light_specular = glm::vec3(1.0f, 0.5f, 0.15f);
+            point_light_specular = glm::vec3(5.0f, 2.5f, 0.75f);
         } else {
             point_light_diffuse  = glm::vec3(0.0f);
             point_light_ambient  = glm::vec3(0.0f);
@@ -145,7 +152,7 @@ namespace app {
         shader->set_mat4("view", graphics->camera()->view_matrix());
         glm::mat4 model = glm::mat4(1.0f);
         model           = glm::translate(model, glm::vec3(0.0f, 0.0f, 1.0f));
-        model           = glm::scale(model, glm::vec3(0.2f));
+        model           = glm::scale(model, glm::vec3(0.4f));
         shader->set_mat4("model", model);
         samurai->draw(shader);
     }
@@ -273,6 +280,9 @@ namespace app {
 
     void MainController::draw() {
         lighting_init();
+        if (bloom_is_on) {
+            m_bloom.begin();
+        }
         draw_temple();
         draw_samurai();
         draw_lantern();
@@ -282,6 +292,9 @@ namespace app {
         }
         draw_ground();
         draw_skybox();
+        if (bloom_is_on) {
+            m_bloom.render();
+        }
     }
 
     void MainController::end_draw() {

@@ -28,8 +28,8 @@
     }
   },
   "window": {
-    "height": 1080,
+    "height": 480,
     "title": "Hello, window!",
-    "width": 1920
+    "width": 720
   }
 }

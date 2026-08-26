@@ -5,6 +5,7 @@
 #ifndef MATF_RG_PROJECT_MAINCONTROLLER_HPP
 #define MATF_RG_PROJECT_MAINCONTROLLER_HPP
 #include <engine/core/Controller.hpp>
+#include <engine/resources/Bloom.hpp>
 
 namespace app {
     class MainController : public engine::core::Controller {
@@ -14,6 +15,7 @@ namespace app {
         float red_moon_timer = 5.0f;
         bool summon_sword    = false;
         float sword_timer    = 5.0f;
+        bool bloom_is_on     = false;
 
         void initialize() override;
 
@@ -51,6 +53,9 @@ namespace app {
         }
 
         void initiate_event();
+
+    private:
+        engine::resources::Bloom m_bloom;
     };
 }
 
