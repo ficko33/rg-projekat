@@ -202,8 +202,8 @@ namespace app {
         shader->set_mat4("projection", graphics->projection_matrix());
         shader->set_mat4("view", graphics->camera()->view_matrix());
         glm::mat4 model = glm::mat4(1.0f);
-        model           = glm::translate(model, glm::vec3(0.15f, 0.15f, 1.2f));
-        model           = glm::scale(model, glm::vec3(0.02f));
+        model           = glm::translate(model, glm::vec3(0.35f, 0.35f, 1.2f));
+        model           = glm::scale(model, glm::vec3(0.05f));
         model           = glm::rotate(model, glm::radians(90.0f), glm::vec3(0.0f, 0.0f, 1.0f));
         shader->set_mat4("model", model);
         katana->draw(shader);

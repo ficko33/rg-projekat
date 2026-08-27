@@ -15,10 +15,12 @@
 namespace engine::resources {
     void Bloom::init() {
         auto resources = engine::core::Controller::get<ResourcesController>();
+        auto platform  = engine::core::Controller::get<platform::PlatformController>();
+        auto width     = platform->window()->width();
+        auto height    = platform->window()->height();
 
-        //hardcoded values
-        m_window_width  = 720;
-        m_window_height = 480;
+        m_window_width  = width;
+        m_window_height = height;
 
         m_shaderBlur       = resources->shader("blur");
         m_shaderBloomFinal = resources->shader("bloom_final");
@@ -72,10 +74,8 @@ namespace engine::resources {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-            // we clamp to the edge as the blur filter would otherwise sample repeated texture values!
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
             glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_pingpongColorbuffers[i], 0);
-            // also check if framebuffers are complete (no need for depth buffer)
             if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
                 std::cout << "Framebuffer not complete!" << std::endl;
         }
@@ -85,7 +85,7 @@ namespace engine::resources {
 
     void Bloom::begin() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_hdrFBO);
-        glClearBufferfv(GL_COLOR, 1, glm::value_ptr(glm::vec4{0.0f, 0.0f, 0.0f, 1.0f}));
+
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     }
 
@@ -106,7 +106,6 @@ namespace engine::resources {
                 first_iteration = false;
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        glViewport(0, 0, m_window_width, m_window_height);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         m_shaderBloomFinal->use();
         glActiveTexture(GL_TEXTURE0);
