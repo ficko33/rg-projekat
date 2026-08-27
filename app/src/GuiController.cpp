@@ -66,7 +66,7 @@ namespace app {
         ImGui::ColorEdit3("Dir Light Specular", (float *) &dir_light_specular);
 
         ImGui::SeparatorText("Summon the sword");
-        if (ImGui::Button("Initiate")) {
+        if (ImGui::Button("Start")) {
             auto main_controller = engine::core::Controller::get<MainController>();
 
             main_controller->initiate_event();
