@@ -67,7 +67,6 @@ namespace app {
         engine::resources::Shader *shader = resources->shader("lighting");
 
         shader->use();
-        shader->set_vec3("viewPosition", graphics->camera()->Position);
 
         auto dir_light_direction     = gui->dir_light_direction;
         glm::vec3 dir_light_ambient  = gui->dir_light_ambient;
