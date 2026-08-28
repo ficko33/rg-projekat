@@ -9,13 +9,13 @@
 
 namespace app {
     class MainController : public engine::core::Controller {
-        bool event_is_on     = false;
-        float event_timer    = 0.0f;
-        bool red_moon_is_on  = false;
-        float red_moon_timer = 5.0f;
-        bool summon_sword    = false;
-        float sword_timer    = 5.0f;
-        bool bloom_is_on     = false;
+        bool m_event_is_on     = false;
+        float m_event_timer    = 0.0f;
+        bool m_red_moon_is_on  = false;
+        float m_red_moon_timer = 5.0f;
+        bool m_summon_sword    = false;
+        float m_sword_timer    = 5.0f;
+        bool m_bloom_is_on     = false;
 
         void initialize() override;
 

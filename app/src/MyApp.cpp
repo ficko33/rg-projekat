@@ -2,8 +2,7 @@
 // Created by ficko on 19. 8. 2026..
 //
 
-#include "../include/MyApp.hpp"
-
+#include <MyApp.hpp>
 #include <GuiController.hpp>
 #include <MainController.hpp>
 #include <spdlog/spdlog.h>

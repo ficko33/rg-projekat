@@ -2,8 +2,7 @@
 // Created by ficko on 20. 8. 2026..
 //
 
-#include "../include/GuiController.hpp"
-
+#include <GuiController.hpp>
 #include <imgui.h>
 #include <MainController.hpp>
 #include <engine/graphics/GraphicsController.hpp>
@@ -11,8 +10,7 @@
 #include <engine/resources/ResourcesController.hpp>
 #include <engine/resources/Shader.hpp>
 #include <glm/gtc/type_ptr.hpp>
-
-#include "../../engine/test/app/include/app/MainController.hpp"
+#include <MainController.hpp>
 
 namespace app {
     void GUIController::initialize() {

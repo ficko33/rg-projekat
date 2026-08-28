@@ -2,8 +2,7 @@
 // Created by ficko on 19. 8. 2026..
 //
 
-#include "../include/MainController.hpp"
-
+#include <MainController.hpp>
 #include <GuiController.hpp>
 #include <engine/graphics/GraphicsController.hpp>
 #include <engine/graphics/OpenGL.hpp>
@@ -39,24 +38,24 @@ namespace app {
             return false;
         }
         if (platform->key(engine::platform::KeyId::KEY_F3).is_down()) {
-            summon_sword = true;
+            m_summon_sword = true;
         }
         if (platform->key(engine::platform::KeyId::KEY_F4).is_down()) {
-            summon_sword   = false;
-            red_moon_is_on = false;
-            event_is_on    = false;
+            m_summon_sword   = false;
+            m_red_moon_is_on = false;
+            m_event_is_on    = false;
         }
         if (platform->key(engine::platform::KeyId::KEY_F5).state() == engine::platform::Key::State::JustPressed) {
-            bloom_is_on = bloom_is_on ^ true;
+            m_bloom_is_on = m_bloom_is_on ^ true;
         }
         return true;
     }
 
     void MainController::initiate_event() {
-        event_is_on    = true;
-        event_timer    = 0.0f;
-        red_moon_is_on = false;
-        summon_sword   = false;
+        m_event_is_on    = true;
+        m_event_timer    = 0.0f;
+        m_red_moon_is_on = false;
+        m_summon_sword   = false;
     }
 
     void MainController::lighting_init() {
@@ -73,8 +72,8 @@ namespace app {
         glm::vec3 dir_light_diffuse  = gui->dir_light_diffuse;
         glm::vec3 dir_light_specular = gui->dir_light_specular;
 
-        if (red_moon_is_on) {
-            float transition        = glm::clamp((event_timer - red_moon_timer) / 2.0f, 0.0f, 1.0f);
+        if (m_red_moon_is_on) {
+            float transition        = glm::clamp((m_event_timer - m_red_moon_timer) / 2.0f, 0.0f, 1.0f);
             glm::vec3 begin_diffuse = gui->dir_light_diffuse;
             glm::vec3 end_diffuse   = glm::vec3(0.35f, 0.06f, 0.025f);
 
@@ -252,13 +251,13 @@ namespace app {
     void MainController::update() {
         auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
 
-        if (event_is_on) {
-            event_timer += platform->dt();
-            if (event_timer >= red_moon_timer) {
-                red_moon_is_on = true;
+        if (m_event_is_on) {
+            m_event_timer += platform->dt();
+            if (m_event_timer >= m_red_moon_timer) {
+                m_red_moon_is_on = true;
             }
-            if (event_timer >= sword_timer + red_moon_timer) {
-                summon_sword = true;
+            if (m_event_timer >= m_sword_timer + m_red_moon_timer) {
+                m_summon_sword = true;
             }
         }
 
@@ -279,19 +278,19 @@ namespace app {
 
     void MainController::draw() {
         lighting_init();
-        if (bloom_is_on) {
+        if (m_bloom_is_on) {
             m_bloom.begin();
         }
         draw_temple();
         draw_samurai();
         draw_lantern();
         draw_torii();
-        if (summon_sword) {
+        if (m_summon_sword) {
             draw_katana();
         }
         draw_ground();
         draw_skybox();
-        if (bloom_is_on) {
+        if (m_bloom_is_on) {
             m_bloom.render();
         }
     }

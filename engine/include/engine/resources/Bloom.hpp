@@ -19,29 +19,29 @@ namespace engine::resources {
 
         void render();
 
-        void renderQuad();
+        void render_quad();
 
     private:
         bool m_bloom     = true;
         float m_exposure = 1.0f;
 
-        Shader *m_shader           = nullptr;
-        Shader *m_shaderLight      = nullptr;
-        Shader *m_shaderBlur       = nullptr;
-        Shader *m_shaderBloomFinal = nullptr;
+        Shader *m_shader             = nullptr;
+        Shader *m_shader_light       = nullptr;
+        Shader *m_shader_blur        = nullptr;
+        Shader *m_shader_bloom_final = nullptr;
 
-        int m_window_width    = 0;
-        int m_window_height   = 0;
-        unsigned int m_hdrFBO = 0;
-        unsigned int m_colorBuffers[2]{0};
-        unsigned int m_rboDepth = 0;
+        int m_window_width     = 0;
+        int m_window_height    = 0;
+        unsigned int m_hdr_fbo = 0;
+        unsigned int m_color_buffers[2]{0};
+        unsigned int m_rbo_depth = 0;
         unsigned int m_attachments[2]{0};
 
-        unsigned int m_pingpongFBO[2]{0};
-        unsigned int m_pingpongColorbuffers[2]{0};
+        unsigned int m_pingpong_fbo[2]{0};
+        unsigned int m_pingpong_color_buffers[2]{0};
 
-        unsigned m_quadVAO = 0;
-        unsigned m_quadVBO = 0;
+        unsigned m_quad_vao = 0;
+        unsigned m_quad_vbo = 0;
     }; // resources
 }      // engine
 
