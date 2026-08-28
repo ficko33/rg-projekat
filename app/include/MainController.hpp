@@ -8,55 +8,74 @@
 #include <engine/resources/Bloom.hpp>
 
 namespace app {
-    class MainController : public engine::core::Controller {
-        bool m_event_is_on     = false;
-        float m_event_timer    = 0.0f;
-        bool m_red_moon_is_on  = false;
-        float m_red_moon_timer = 5.0f;
-        bool m_summon_sword    = false;
-        float m_sword_timer    = 5.0f;
-        bool m_bloom_is_on     = false;
+class MainController : public engine::core::Controller {
+    bool m_event_is_on = false;
+    float m_event_timer = 0.0f;
+    bool m_red_moon_is_on = false;
+    float m_red_moon_timer = 5.0f;
+    bool m_summon_sword = false;
+    float m_sword_timer = 5.0f;
+    bool m_bloom_is_on = false;
+    glm::vec3 m_dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
+    glm::vec3 m_dir_light_ambient = glm::vec3(0.025f, 0.035f, 0.07f);
+    glm::vec3 m_dir_light_diffuse = glm::vec3(0.25f, 0.35f, 0.6f);
+    glm::vec3 m_dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
 
-        void initialize() override;
+    engine::resources::Bloom m_bloom;
 
-        bool loop() override;
+    void initialize() override;
 
-        void lighting_init();
+    bool loop() override;
 
-        void draw_temple();
+    void lighting_init();
 
-        void draw_samurai();
+    void draw_temple();
 
-        void draw_lantern();
+    void draw_samurai();
 
-        void draw_torii();
+    void draw_lantern();
 
-        void draw_katana();
+    void draw_torii();
 
-        void update_camera();
+    void draw_katana();
 
-        void update() override;
+    void update_camera();
 
-        void begin_draw() override;
+    void update() override;
 
-        void draw_skybox();
+    void begin_draw() override;
 
-        void draw_ground();
+    void draw_skybox();
 
-        void draw() override;
+    void draw_ground();
 
-        void end_draw() override;
+    void draw() override;
 
-    public:
-        std::string_view name() const override {
-            return "app::MainController";
-        }
+    void end_draw() override;
 
-        void initiate_event();
+public:
+    std::string_view name() const override {
+        return "app::MainController";
+    }
 
-    private:
-        engine::resources::Bloom m_bloom;
-    };
-}
+    glm::vec3 &dir_light_direction() {
+        return m_dir_light_direction;
+    }
 
-#endif //MATF_RG_PROJECT_MAINCONTROLLER_HPP
+    glm::vec3 &dir_light_ambient() {
+        return m_dir_light_ambient;
+    }
+
+    glm::vec3 &dir_light_diffuse() {
+        return m_dir_light_diffuse;
+    }
+
+    glm::vec3 &dir_light_specular() {
+        return m_dir_light_specular;
+    }
+
+    void set_event_flags();
+};
+}// namespace app
+
+#endif//MATF_RG_PROJECT_MAINCONTROLLER_HPP

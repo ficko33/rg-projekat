@@ -30,9 +30,8 @@ GUI has these features:
 - can turn the lantern (point light) on/off by pressing buttons
 - directional light's position can be changed by typing x, y and z coordinates in the boxes -directional light's
   ambient, diffuse and specular component can be changed by typing, dragging bars or selecting it in colour wheel
-- there is an event that can be started through gui that makes a sword appear in front of the samurai 5 seconds after
-  clicking the button and then 5 seconds after that directional light changes to red shade so it looks like red moon is
-  shining instead of a normal one
+- there is an event that can be started through gui that makes directional light gradually change to the red shade so it looks like red moon is
+  shining instead of a normal one 5 seconds after pressing a button and 5 seconds after that a sword appears in front of the samurai
 
 ### Fundamental:
 
