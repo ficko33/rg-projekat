@@ -1,11 +1,35 @@
 {
   "resources": {
     "models": {
+      "samurai": {
+        "path": "samurai/samurai.obj",
+        "flip_uvs": true
+      },
+      "temple": {
+        "path": "temple/temple.obj",
+        "flip_uvs": true
+      },
+      "lantern": {
+        "path": "lantern/lantern.obj",
+        "flip_uvs": true
+      },
+      "torii": {
+        "path": "torii/torii.obj",
+        "flip_uvs": true
+      },
+      "katana": {
+        "path": "katana/katana.obj",
+        "flip_uvs": true
+      },
+      "ground": {
+        "path": "ground/ground.obj",
+        "flip_uvs": true
+      }
     }
   },
   "window": {
-    "height": 600,
-    "title": "Hello, window!",
-    "width": 800
+    "height": 720,
+    "title": "Night at Japanese temple",
+    "width": 1280
   }
 }
