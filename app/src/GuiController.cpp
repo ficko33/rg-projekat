@@ -37,32 +37,32 @@ void GUIController::draw() {
 
     ImGui::SeparatorText("Lantern On/Off");
     if (ImGui::Button("On")) {
-        lantern_turned_on = true;
+        main_controller->lantern_turned_on() = true;
     }
     ImGui::SameLine();
     if (ImGui::Button("Off")) {
-        lantern_turned_on = false;
+        main_controller->lantern_turned_on() = false;
     }
-    if (lantern_turned_on) {
+    if (main_controller->lantern_turned_on()) {
         ImGui::Text("The lantern is turned on!");
     } else {
         ImGui::Text("The lantern is turned off!");
     }
 
     ImGui::SeparatorText("Directional Light Editor");
-    ImGui::InputFloat3("Direction", glm::value_ptr(main_controller->dir_light_direction()));
+    ImGui::InputFloat3("Direction", glm::value_ptr(main_controller->get_dir_light().direction));
 
     ImGui::Text("Ambient:");
     ImGui::SameLine();
-    ImGui::ColorEdit3("Dir Light Ambient", glm::value_ptr(main_controller->dir_light_ambient()));
+    ImGui::ColorEdit3("Dir Light Ambient", glm::value_ptr(main_controller->get_dir_light().ambient));
 
     ImGui::Text("Diffuse:");
     ImGui::SameLine();
-    ImGui::ColorEdit3("Dir Light Diffuse", glm::value_ptr(main_controller->dir_light_diffuse()));
+    ImGui::ColorEdit3("Dir Light Diffuse", glm::value_ptr(main_controller->get_dir_light().diffuse));
 
     ImGui::Text("Specular:");
     ImGui::SameLine();
-    ImGui::ColorEdit3("Dir Light Specular", glm::value_ptr(main_controller->dir_light_specular()));
+    ImGui::ColorEdit3("Dir Light Specular", glm::value_ptr(main_controller->get_dir_light().specular));
 
     ImGui::SeparatorText("Summon the sword");
     if (ImGui::Button("Start")) {

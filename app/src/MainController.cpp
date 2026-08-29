@@ -38,52 +38,54 @@ bool MainController::loop() {
         return false;
     }
     if (platform->key(engine::platform::KeyId::KEY_F3).is_down()) {
-        m_summon_sword = true;
+        m_sword_event.active = true;
     }
     if (platform->key(engine::platform::KeyId::KEY_F4).is_down()) {
-        m_summon_sword = false;
-        m_red_moon_is_on = false;
-        m_event_is_on = false;
+        m_sword_event.active = false;
+        m_red_moon_event.active = false;
+        m_base_event.active = false;
     }
     if (platform->key(engine::platform::KeyId::KEY_F5).state() == engine::platform::Key::State::JustPressed) {
-        m_bloom_is_on = m_bloom_is_on ^ true;
+        m_bloom.is_active() = m_bloom.is_active() ^ true;
     }
     return true;
 }
 
 void MainController::set_event_flags() {
-    m_event_is_on = true;
-    m_event_timer = 0.0f;
-    m_red_moon_is_on = false;
-    m_summon_sword = false;
+    m_base_event.active = true;
+    m_base_event.timer = 0.0f;
+    m_red_moon_event.active = false;
+    m_red_moon_event.timer = 5.0f;
+    m_sword_event.active = false;
+    m_sword_event.timer = 5.0f;
 }
 
 void MainController::lighting_init() {
     auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
-    auto gui = engine::core::Controller::get<GUIController>();
     auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
 
     engine::resources::Shader *shader = resources->shader("lighting");
 
     shader->use();
 
-    auto dir_light_direction = m_dir_light_direction;
-    glm::vec3 dir_light_ambient = m_dir_light_ambient;
-    glm::vec3 dir_light_diffuse = m_dir_light_diffuse;
-    glm::vec3 dir_light_specular = m_dir_light_specular;
+    auto dir_light_direction = m_dir_light.direction;
+    glm::vec3 dir_light_ambient = m_dir_light.ambient;
+    glm::vec3 dir_light_diffuse = m_dir_light.diffuse;
+    glm::vec3 dir_light_specular = m_dir_light.specular;
 
-    if (m_red_moon_is_on) {
-        float transition = glm::clamp((m_event_timer - m_red_moon_timer) / 2.0f, 0.0f, 1.0f);
-        glm::vec3 begin_diffuse = dir_light_diffuse;
+    if (m_red_moon_event.active) {
+        float transition = glm::clamp((m_base_event.timer - m_red_moon_event.timer) / 2.0f, 0.0f, 1.0f);
+        glm::vec3 begin_diffuse = m_dir_light.diffuse;
+
         glm::vec3 end_diffuse = glm::vec3(0.35f, 0.06f, 0.025f);
 
         dir_light_diffuse = glm::mix(begin_diffuse, end_diffuse, transition);
         dir_light_ambient = glm::vec3(0.025f, 0.035f, 0.07f);
         dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
     } else {
-        dir_light_ambient = m_dir_light_ambient;
-        dir_light_diffuse = m_dir_light_diffuse;
-        dir_light_specular = m_dir_light_specular;
+        dir_light_ambient = m_dir_light.ambient;
+        dir_light_diffuse = m_dir_light.diffuse;
+        dir_light_specular = m_dir_light.specular;
     }
 
     shader->set_vec3("dirLight.direction", dir_light_direction);
@@ -91,33 +93,19 @@ void MainController::lighting_init() {
     shader->set_vec3("dirLight.diffuse", dir_light_diffuse);
     shader->set_vec3("dirLight.specular", dir_light_specular);
 
-    glm::vec3 point_light_positions[] = {
-            glm::vec3(1.0f, 0.5f, 1.0f)};
-    auto point_light_position = point_light_positions[0];
-    auto point_light_constant = 1.0f;
-    auto point_light_linear = 0.18f;
-    auto point_light_quadratic = 0.256f;
-    glm::vec3 point_light_diffuse;
-    glm::vec3 point_light_ambient;
-    glm::vec3 point_light_specular;
-
-    if (gui->lantern_turned_on) {
-        point_light_diffuse = glm::vec3(5.0f, 1.25f, 0.1f);
-        point_light_ambient = glm::vec3(0.12f, 0.035f, 0.005f);
-        point_light_specular = glm::vec3(5.0f, 2.5f, 0.75f);
+    if (m_point_light.lantern_turned_on) {
+        m_point_light.turn(PointLight::State::On);
     } else {
-        point_light_diffuse = glm::vec3(0.0f);
-        point_light_ambient = glm::vec3(0.0f);
-        point_light_specular = glm::vec3(0.0f);
+        m_point_light.turn(PointLight::State::Off);
     }
 
-    shader->set_vec3("pointLights[0].position", point_light_position);
-    shader->set_float("pointLights[0].constant", point_light_constant);
-    shader->set_float("pointLights[0].linear", point_light_linear);
-    shader->set_float("pointLights[0].quadratic", point_light_quadratic);
-    shader->set_vec3("pointLights[0].diffuse", point_light_diffuse);
-    shader->set_vec3("pointLights[0].ambient", point_light_ambient);
-    shader->set_vec3("pointLights[0].specular", point_light_specular);
+    shader->set_vec3("pointLights[0].position", m_point_light.positions[0]);
+    shader->set_float("pointLights[0].constant", m_point_light.constant);
+    shader->set_float("pointLights[0].linear", m_point_light.linear);
+    shader->set_float("pointLights[0].quadratic", m_point_light.quadratic);
+    shader->set_vec3("pointLights[0].diffuse", m_point_light.diffuse);
+    shader->set_vec3("pointLights[0].ambient", m_point_light.ambient);
+    shader->set_vec3("pointLights[0].specular", m_point_light.specular);
 }
 
 void MainController::draw_temple() {
@@ -250,13 +238,13 @@ void MainController::update_camera() {
 void MainController::update() {
     auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
 
-    if (m_event_is_on) {
-        m_event_timer += platform->dt();
-        if (m_event_timer >= m_red_moon_timer) {
-            m_red_moon_is_on = true;
+    if (m_base_event.active) {
+        m_base_event.timer += platform->dt();
+        if (m_base_event.timer >= m_red_moon_event.timer) {
+            m_red_moon_event.active = true;
         }
-        if (m_event_timer >= m_sword_timer + m_red_moon_timer) {
-            m_summon_sword = true;
+        if (m_base_event.timer >= m_sword_event.timer + m_red_moon_event.timer) {
+            m_sword_event.active = true;
         }
     }
 
@@ -277,19 +265,19 @@ void MainController::draw_skybox() {
 
 void MainController::draw() {
     lighting_init();
-    if (m_bloom_is_on) {
+    if (m_bloom.is_active()) {
         m_bloom.begin();
     }
     draw_temple();
     draw_samurai();
     draw_lantern();
     draw_torii();
-    if (m_summon_sword) {
+    if (m_sword_event.active) {
         draw_katana();
     }
     draw_ground();
     draw_skybox();
-    if (m_bloom_is_on) {
+    if (m_bloom.is_active()) {
         m_bloom.render();
     }
 }

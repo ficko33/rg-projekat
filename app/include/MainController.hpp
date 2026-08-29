@@ -9,17 +9,52 @@
 
 namespace app {
 class MainController : public engine::core::Controller {
-    bool m_event_is_on = false;
-    float m_event_timer = 0.0f;
-    bool m_red_moon_is_on = false;
-    float m_red_moon_timer = 5.0f;
-    bool m_summon_sword = false;
-    float m_sword_timer = 5.0f;
-    bool m_bloom_is_on = false;
-    glm::vec3 m_dir_light_direction = glm::vec3(-50.5f, -100.0f, -30.0f);
-    glm::vec3 m_dir_light_ambient = glm::vec3(0.025f, 0.035f, 0.07f);
-    glm::vec3 m_dir_light_diffuse = glm::vec3(0.25f, 0.35f, 0.6f);
-    glm::vec3 m_dir_light_specular = glm::vec3(0.3f, 0.35f, 0.5f);
+    struct DirLight {
+        glm::vec3 direction = glm::vec3(-50.5f, -100.0f, -30.0f);
+        glm::vec3 ambient = glm::vec3(0.025f, 0.035f, 0.07f);
+        glm::vec3 diffuse = glm::vec3(0.25f, 0.35f, 0.6f);
+        glm::vec3 specular = glm::vec3(0.3f, 0.35f, 0.5f);
+    };
+
+    struct PointLight {
+        bool lantern_turned_on = false;
+        glm::vec3 positions[1] = {
+                glm::vec3(1.0f, 0.5f, 1.0f)};
+        glm::vec3 ambient;
+        glm::vec3 diffuse;
+        glm::vec3 specular;
+        float constant = 1.0f;
+        float linear = 0.18f;
+        float quadratic = 0.256f;
+
+        enum class State {
+            On,
+            Off
+        };
+
+        void turn(State state) {
+            if (state == State::On) {
+                ambient = glm::vec3(0.12f, 0.035f, 0.005f);
+                diffuse = glm::vec3(5.0f, 1.25f, 0.1f);
+                specular = glm::vec3(5.0f, 2.5f, 0.75f);
+            } else if (state == State::Off) {
+                ambient = glm::vec3(0.0f);
+                diffuse = glm::vec3(0.0f);
+                specular = glm::vec3(0.0f);
+            }
+        }
+    };
+
+    struct Event {
+        float timer = 0.0f;
+        bool active = false;
+    };
+
+    DirLight m_dir_light;
+    PointLight m_point_light;
+    Event m_base_event;
+    Event m_red_moon_event;
+    Event m_sword_event;
 
     engine::resources::Bloom m_bloom;
 
@@ -58,20 +93,12 @@ public:
         return "app::MainController";
     }
 
-    glm::vec3 &dir_light_direction() {
-        return m_dir_light_direction;
+    DirLight &get_dir_light() {
+        return m_dir_light;
     }
 
-    glm::vec3 &dir_light_ambient() {
-        return m_dir_light_ambient;
-    }
-
-    glm::vec3 &dir_light_diffuse() {
-        return m_dir_light_diffuse;
-    }
-
-    glm::vec3 &dir_light_specular() {
-        return m_dir_light_specular;
+    bool &lantern_turned_on() {
+        return m_point_light.lantern_turned_on;
     }
 
     void set_event_flags();

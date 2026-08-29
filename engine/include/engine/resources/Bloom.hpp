@@ -15,7 +15,13 @@ public:
 
     void render();
 
+    bool &is_active() {
+        return m_is_active;
+    }
+
 private:
+    bool m_is_active = false;
+
     bool m_bloom = true;
     float m_exposure = 1.0f;
 
